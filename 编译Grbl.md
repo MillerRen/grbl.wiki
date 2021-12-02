@@ -1,73 +1,172 @@
-***
-_欢迎来到 Grbl wiki! 请随意修改这些页面以保持Grbl最新 !_
+_这个 wiki 旨在提供有关如何编译 grbl 的各种说明。编译后，您应该有一个全新的 .hex 文件可以闪存到您的 Arduino。请随时贡献更多最新或替代方法。_
 
-![Grbl Logo](https://github.com/gnea/gnea-Media/blob/master/Grbl%20Logo/Grbl%20Logo%20250px.png?raw=true)
+# 通过 Arduino IDE（所有平台）：推荐给所有用户。
 
-### 关于 Grbl
+2009年，由于Arduino的IDE工作的伟大的人们，有需要编译纳入其grbl一切软件包。此方法编译 Grbl 源代码并自动将其上传到 Arduino。您不能通过 IDE 接口直接刷写预编译的 .hex 文件。如果您只有一个 .hex 文件，请参阅我们的Flashing Grbl 到 Arduino wiki 页面，了解如何执行此操作。
 
-Grbl 是一个免费的、开源的、高性能的软件，用于控制移动、制造物体或使物体移动的机器的运动，并将在纯 Arduino 上运行。如果创客运动是一个行业，Grbl 将成为行业标准。
+_**意：在开始之前，从 Arduino IDE 中删除之前的 Grbl 库安装。否则，您将遇到编译问题！在 Mac 上，Arduino 库位于~/Documents/Arduino/libraries/. 在 Windows 上，它位于My Documents\Arduino\libraries. 在 Linux (Ubuntu) 上，/usr/share/arduino/libraries**_ 如果找不到 grbl 库以便删除和重新安装，请检查 IDE 中的 Sketchbook 位置 通过file -> preferences和/sketchbook/location/path。
 
-大多数开源3D打印机心中都有Grbl。它已适用于数百个项目，包括激光切割机、自动手写机、钻孔机、涂鸦画家和古怪的绘图机。由于其性能、简单性和节俭的硬件要求，Grbl 已经发展成为一个小小的开源现象。
+1. Download the Grbl source code.
+ * Click on the ```<>Code``` Tab
+ * Click the ![clonedownload](https://user-images.githubusercontent.com/1461231/34397688-3c20e426-eb46-11e7-8654-a7732f0f093c.png) button on the Grbl home page.
+ * Click the ```Download ZIP```
+ * Unzip the download and you'll have a folder called ```grbl-XXX```, where `XXX` is the release version. 
+2. Launch the Arduino IDE
+ * Make sure you are using the most recent version of the Arduino IDE!
+3. Load the ```grbl folder``` into the Arduino IDE as a Library.
+ * Click the ```Sketch``` drop-down menu, navigate to ```Include Library``` and select ```Add .ZIP Library```. The ```Add .ZIP Library``` command supports both a .ZIP file or a folder. In our case, there is no ```.ZIP``` file.
+ * You can confirm that the library has been added. Click the ```Sketch``` drop-down menu again, navigate to ```Include Library```, then scroll to the bottom of the list where you should see ```grbl```.
+ * **IMPORTANT:** Select the ```grbl``` folder **_inside_** the ```grbl-XXX``` folder, which **only** contains the source files and an example directory.
+ * If you accidentally select the `.zip` file or the wrong folder, you will need to navigate to your Arduino library, delete the mistake, and re-do Step 3.
+4. Open the `GrblUpload` Arduino example.
+ * Click the ```File``` down-down menu, navigate to ```Examples->Grbl```, and select ```GrblUpload```.
+ * Do not alter this example in any way! Grbl does not use any Arduino code. Altering this example may cause the Arduino IDE to reference Arduino code and compiling will fail.
+5. Compile and upload Grbl to your Arduino.
+ * Connect your Arduino Uno to your computer.
+ * Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. (There are some controller boards on ebay that have the Arduino Pro bootloader on it, if you get error messages like "avrdude: stk500_getsync() attempt n of 10: not in sync: resp=0x20" then choose another board, try Arudino Pro/Pro Mini)
+ * Click the ```Upload```, and Grbl should compile and flash to your Arduino! (Flashing with a programmer also works by using the ```Upload Using Programmer``` menu command.)
 
-2009 年，Simen Svale Skogsrud ( http://bengler.no/grbl ) 通过编写并向所有人发布 Grbl 的早期版本（受到 Mike Ellery 的 Arduino GCode Interpreter 的启发）为开源社区增光添彩。自 2011 年以来，Grbl 在Sungeun “Sonny” Jeon Ph.D.的务实领导下，作为社区驱动的开源项目不断推进。（@chamnit）。
+_**NOTE:**_ If your environment is clean and Arduino IDE compiler still throws "warning: [...] redefined" messages, you may need to _**uncheck**_ File -> Preferences -> "Aggressively cache compiled core".
 
------
-### Grbl CNC 项目的官方支持者
+**_Compiling GRBL or Advanced Users:_** Most users are just fine with Grbl's default build, but you can customize Grbl by editing the `config.h` file. It is **extremely important** to edit the files **inside** the Arduino `library` folder **not** the folder you imported the grbl from. `config.h` enables or disables all of Grbl's additional compile-time options. There are descriptions in the file that explains what they all do. Once edited and saved, just follow the steps above to flash your custom Grbl build!
 
-![Official Supporters](https://github.com/gnea/gnea-Media/blob/master/Contributors.png?raw=true)
+No fuss! No muss!
 
------
+_NOTE: If you are having upload issues, try re-burning the Arduino bootloader. If you have a spare Arduino, it's [easy](https://www.arduino.cc/en/Tutorial/ArduinoISP)!_
 
-### 谁应该使用 Grbl
+_Last updated: 2018-03-04_
 
-进行铣削或激光切割的制造商需要一个漂亮、简单的控制器来控制他们的系统，该控制器将在无处不在的 Arduino Uno 上运行。那些不喜欢仅仅为了并行端口而用传统的 PC 塔式计算机来弄乱他们的空间的人。需要以整洁的模块化 C 语言编写的控制器作为项目基础的修补匠。
+------
+------
+# The following methods are for reference only. 
 
-### 不错的功能
+## For Mac OS X: 
+_Last updated: 2012-01-29 by chamnit. (Tested on OS X 10.7, 10.6, 10.4 and the Arduino IDE r22,v1.0)_
 
-Grbl 非常适合轻型生产。我们将它用于我们所有的铣削，从我们的笔记本电脑或 Raspberry Pi 运行它，使用为 Grbl 编写的出色 GUI 来流式传输 G 代码作业。Grbl 是用高度优化的 C 语言编写的，利用 Arduino 的 Atmega328p 芯片的所有巧妙功能来实现精确的定时和异步操作。它能够保持超过30kHz 的步频，并提供干净、无抖动的控制脉冲流。
+This method of compiling Grbl uses the Mac OSX terminal and command line to access the Arduino IDE's compilers  without having to use the Arduino IDE. This produces the same firmware as the Arduino IDE method above.
 
-Grbl 适用于三轴机器。没有旋转轴（还）——只有 X、Y 和 Z。
+First, you'll need to make sure you have the most up-to-date Arduino IDE version installed on your Mac. The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in _/Applications/Arduino.app_ for most people. The complete path is then: `/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/`
 
-G 代码解释器实现了 LinuxCNC 标准的一个子集，大多数 CAM 工具都支持，没有任何问题。有关这些 G 代码的描述，请参阅 LinuxCNC 对其 G 代码描述的精湛文档（G 代码快速参考）和Shapeoko wiki，该wiki试图列出 Grbl 支持的所有代码并附有适当的评论。请注意，与下面列出的书面 G 代码标准只有少数偏差。如果您发现任何其他差异，请告知！
+**To add the compiler path:** Open the Terminal.app in /Applications/Utilities. 
 
-- 不支持带有 P 字的 G2 和 G3 弧的多个整圆弧。
-- 激光模式改变M3、M4的操作，主轴速度S字改变。有关详细信息，请参阅激光模式页面。
-- 用M56命令，其中Grbl特定停车运动超驰控制M56 P0暂时禁用停车运动和M56/M56 Px与x大于零重新启用它们。
+Then type: `nano ~/.bashrc` to edit your shell config file. 
 
-v1.1 中支持的 G 代码
+Now add this line at the end of the file: `export PATH=$PATH:/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/` or whatever your path happens to be.
 
-* G0、G1： 线性运动
-* G2、G3： 圆弧和螺旋运动
-* G4： 停留
-* G10 L2、G10 L20： 设置工件坐标偏移
-* G17、G18、G19： 平面选择
-* G20、G21： 单位
-* G28、G30： 转到 预定义位置 [运动到预定义位置]
-* G28.1、G30.1： 设置预定义位置
-* G38.2： 探测
-* G38.3、G38.4、G38.5： 探测
-* G40： 刀具半径补偿模式关闭（仅）
-* G43.1、G49： 动态刀具长度偏置
-* G53： 以绝对坐标移动
-* G54、G55、G56、G57、G58、G59： 工作坐标系
-* G61： 路径控制模式
-* G80： 运动模式取消
-* G90、G91： 距离模式
-* G91.1： 圆弧 IJK 距离模式
-* G92： 坐标偏移
-* G92.1： 清除坐标系偏移
-* G93、G94： 进给模式
-* M0、M2、M30： 程序暂停和结束
-* M3、M4、M5： 主轴控制
-* M7 * , M8, M9: 冷却液控制
-* M56 * : 停车运动超驰控制
-* (*) 表示默认情况下在 config.h 中未启用的命令。
+Press _Crtl-X_ to exit and select _Yes_ to save the file. Now you have added the compiler path. You will need to close the current working window and re-open a new one for the path to be loaded correctly.
 
-### 加速管理
+NOTE: If you are having problems, you may need to add this same PATH to your .bash_profile file. The process is exactly the same, just switch out the names.
 
-在早期，基于 Arduino 的 CNC 控制器没有加速规划，如果没有某种缓和，就无法全速运行。Grbl 使用前瞻规划器的持续加速管理解决了这个问题，并已在微控制器 CNC 世界中随处可见，从 Marlin 到 TinyG。Grbl 故意使用更简单的恒定加速度模型，这对于家用 CNC 来说已经足够了。因此，我们能够投入时间优化我们的规划算法，并确保运动稳定可靠。当我们认为重要的所有功能集安装完成并且不再需要我们修改我们的规划器以适应它们时，我们打算研究和实现更先进的运动控制算法，通常仅用于具有非常高进给率（即取放）的机器或在生产环境中使用。最后，这里有一个链接描述了我们的高速转弯算法的基础，因此运动可以轻松进入最快的进给率，并在急转弯之前制动，以实现快速而无冲击的操作。
+**To compile:** Once your paths are setup, all you will need to do is go to your grbl directory and type `make`. (To clear all of the old compilation files from a previous build, type `make clean` first.) This should call _avr-gcc_, begin compiling grbl, and create a brand new firmware file called _grbl.hex_ that may then be flashed to your Arduino.
 
-### 设计限制
 
-我们在设计上限制了 G 代码支持。这使 Grbl 源代码保持简单、轻量和灵活，因为我们会继续开发、改进和维护每个新功能的稳定性。Grbl 支持 CAM 工具输出中遇到的所有常见操作，但让一些人类 G 编码器感到沮丧。没有变量、没有工具数据库、没有功能、没有固定循环、没有算术和没有控制结构。只是基本的机器操作和功能。任何更复杂的东西，我们认为上位机可以很容易地处理这些并将它们转换为 Grbl。
+ 
+## For Windows:
+_Last updated: 2018-08-11 by chamnit. (Tested on Windows 10 and the Arduino IDE 1.8.5)_
 
+You can use the Arduino platform as well since it comes with most of the stuff you need to compile Grbl through a command prompt interface.
+
+1. First download the Arduino IDE Windows installer from arduino.cc. Do not use the Windows App store version, as it hides these files. 
+
+2. Open the Arduino IDE and navigate to the 'Board Manager' in the the 'Tools'/'Board: "XXX"' drop-down menu.
+
+3. In the 'Board Manager', install the 'Arduino SAM Boards' (for the Arduino Due). This particular library contains the 'make' executable that Grbl needs to compile via Makefile.
+
+4. Search in the Windows search bar for 'Environment Variables'. An option 'Edit the system environment variables' in the control panel should be the first option in the list. Select it.
+
+5. A 'System Properties' windows should appear. Click the 'Environment Variables' button at the bottom of the window.
+
+6. Highlight the 'Path' Variable under the 'User variables' and click the 'Edit' button.
+
+7. Click the 'New' button and add these paths. Note that you may need to update the sam library version below.
+    * `C:\Program Files (x86)\Arduino\hardware\tools\avr\avr\bin\`
+
+    * `C:\Program Files (x86)\Arduino\hardware\tools\avr\bin\`
+
+    * `%USERPROFILE%\AppData\Local\Arduino15\packages\arduino\hardware\sam\1.6.11\system\CMSIS\Examples\cmsis_example\gcc_atmel\
+​`
+
+    * `C:\Program Files (x86)\Arduino`
+
+8. Click 'Ok' for windows and reboot the computer.
+
+9. Once rebooted, open a windows command prompt (Search for 'command prompt'). Navigate to the Grbl source folder via 'cd' change directory commands. In the root of the Grbl source directory, where the Makefile is located, first type 'make clean' to wipe any old build files, then type 'make' and Grbl should compile.
+
+
+
+**An alternative is to use Atmel Studio**, a customized version of Visual Studio.
+
+_Last update: 2014-07-18 by gerritv (tested on Windows 8.1, 64bit)_
+
+* Install Atmel Studio
+* Install the Create From Makefile Extension (Tools/Extension Manager)
+* run Tools/Create Project From Makefil
+* select the Makefile from your grbl code directory
+* Select Device, use ATmega328p for the Arduino Uno
+* In Projects/Properties, uncheck Use External Makefile
+* Add -DF_CPU=16000000 -mmcu=atmega328p to Project/Properties/Toolchain/AVR Gnu Compiler/Miscellaneous Other Flags
+
+The last 2 steps need to be done for both Debug and Release configurations
+
+Enjoy the benefits of Visual Studio for Atmel/AVR
+
+## For Linux:
+_Last updated: 2012-03-02 by speters. (Tested on ???)_
+
+Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
+
+At a terminal prompt, change directories to where the _grbl_ source code located. Then type the following to compile and build the firmware:
+```
+make clean
+make grbl.hex
+```
+
+## For Arch Linux
+_Last updated: 2017-03-26 by brownjohnf. (Tested on 2017-03-06)_
+
+You may encounter an error about a missing `libtinfo.so.5`. I got grbl to compile and run using
+the following. **WARNING:** The following is a hack, and there are probably better solutions, but this was
+quick and has worked for me.
+
+1. Install `libtinfo` from AUR with `yaourt -S libtinfo`
+2. Check to see what you've got installed. In my case, it looked like the following, where you can 
+  see that `libtinfo.so.6` is installed, but not `5`.
+
+  ```
+  $ ls -l /usr/lib | grep libtinfo
+  lrwxrwxrwx  1 root root       22 Mar 26 10:13 libtinfo.so -> /usr/lib/libtinfo.so.6
+  lrwxrwxrwx  1 root root       27 Mar 26 10:13 libtinfo.so.6 -> /usr/lib/libncursesw.so.6.0
+  ```
+
+3. You can get things working by symlinking `libncursesw.so.6.0` as `libtinfo.so.5`:
+
+  ```
+  $ sudo ln -s /usr/lib/libncursesw.so.6.0  /usr/lib/libtinfo.so.5
+  ```
+
+## For Ubuntu:
+_Last updated: 2021-05-08 by ooxi, based upon the work of EliteEng._
+
+The following has been tested on Ubuntu 20.04 and an Arduino Uno.  It will compile grbl from source code and flash it to your Arduino.  It should in theory work with other flavours of Debian too.
+
+On a brand new Ubuntu box, the install process goes like this:
+
+1) install the avr build tools by running:
+```
+sudo apt-get install avrdude avr-libc gcc-avr make unzip
+```
+
+2) Compile the GRBL source code and create the firmware file:
+```
+cd /home ## or a location you want to download the source code to.
+wget https://github.com/gnea/grbl/archive/master.zip
+unzip master.zip
+cd grbl-master
+sudo make grbl.hex
+```
+
+3) To flash the firmware to your Arduino Uno, plug the Arduino in using the USB cable (Confirm that the device is located at /dev/ttyACM0 and run the following command:
+```
+sudo PROGRAMMER="-c arduino -P /dev/ttyACM0" make flash
+```
+That's it, the firmware should now be installed on your Arduino.
