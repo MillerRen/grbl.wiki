@@ -34,34 +34,34 @@ G 代码解释器实现了 LinuxCNC 标准的一个子集，大多数 CAM 工具
 - 激光模式改变M3、M4的操作，主轴速度S字改变。有关详细信息，请参阅激光模式页面。
 - 用M56命令，其中Grbl特定停车运动超驰控制M56 P0暂时禁用停车运动和M56/M56 Px与x大于零重新启用它们。
 
-Supported G-Codes in **v1.1**
- * **G0, G1:** _Linear Motions_
- * **G2, G3:** _Arc and Helical Motions_ 
- * **G4:** _Dwell_ 
- * **G10 L2, G10 L20:** _Set Work Coordinate Offsets_
- * **G17, G18, G19:** _Plane Selection_ 
- * **G20, G21:** _Units_ 
- * **G28, G30:** _Go to Pre-Defined Position_  [运动到预定义位置]
- * **G28.1, G30.1:** _Set Pre-Defined Position_
- * **G38.2:** _Probing_ 
- * **G38.3, G38.4, G38.5:** _Probing_ 
- * **G40:** _Cutter Radius Compensation Modes OFF (Only)_
- * **G43.1, G49:** _Dynamic Tool Length Offsets_
- * **G53:** _Move in Absolute Coordinates_
- * **G54, G55, G56, G57, G58, G59:** _Work Coordinate Systems_
- * **G61:** _Path Control Modes_
- * **G80:** _Motion Mode Cancel_ 
- * **G90, G91:** _Distance Modes_ 
- * **G91.1:** _Arc IJK Distance Modes_
- * **G92:** _Coordinate Offset_ 
- * **G92.1:** _Clear Coordinate System Offsets_ 
- * **G93, G94:** _Feedrate Modes_ 
- * **M0, M2, M30:** _Program Pause and End_ 
- * **M3, M4, M5:** _Spindle Control_ 
- * **M7*** **, M8, M9:** _Coolant Control_ 
- * **M56*** **:** _Parking Motion Override Control_
+v1.1 中支持的 G 代码
 
-(*) denotes commands not enabled in config.h by default.
+* G0、G1： 线性运动
+* G2、G3： 圆弧和螺旋运动
+* G4： 停留
+* G10 L2、G10 L20： 设置工件坐标偏移
+* G17、G18、G19： 平面选择
+* G20、G21： 单位
+* G28、G30： 转到 预定义位置 [运动到预定义位置]
+* G28.1、G30.1： 设置预定义位置
+* G38.2： 探测
+* G38.3、G38.4、G38.5： 探测
+* G40： 刀具半径补偿模式关闭（仅）
+* G43.1、G49： 动态刀具长度偏置
+* G53： 以绝对坐标移动
+* G54、G55、G56、G57、G58、G59： 工作坐标系
+* G61： 路径控制模式
+* G80： 运动模式取消
+* G90、G91： 距离模式
+* G91.1： 圆弧 IJK 距离模式
+* G92： 坐标偏移
+* G92.1： 清除坐标系偏移
+* G93、G94： 进给模式
+* M0、M2、M30： 程序暂停和结束
+* M3、M4、M5： 主轴控制
+* M7 * , M8, M9: 冷却液控制
+* M56 * : 停车运动超驰控制
+* (*) 表示默认情况下在 config.h 中未启用的命令。
 
 ### Acceleration management
 
