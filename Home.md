@@ -63,13 +63,13 @@ v1.1 中支持的 G 代码
 * M56 * : 停车运动超驰控制
 * (*) 表示默认情况下在 config.h 中未启用的命令。
 
-### Acceleration management
+### 加速管理
 
-In the early days, Arduino-based CNC controllers did not have acceleration planning and couldn't run at full speed without some kind of easing. Grbl’s constant acceleration-management with look ahead planner solved this issue and has been replicated everywhere in the micro controller CNC world, from Marlin to TinyG. Grbl intentionally uses a simpler constant acceleration model, which is more than adequate for home CNC use. Because of this, we were able to invest our time optimizing our planning algorithms and making sure motions are solid and reliable. When the installation of all the feature sets we think are critical are complete and no longer requires us to modify our planner to accommodate them, we intend to research and implement more-advanced motion control algorithms, which are usually reserved for machines only with very high feed rates (i.e. pick-and-place) or in production environments. Lastly, here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing the basis of our high speed cornering algorithm so motions ease into the fastest feed rates and brake before sharp corners for fast, yet jerk free operation. 
+在早期，基于 Arduino 的 CNC 控制器没有加速规划，如果没有某种缓和，就无法全速运行。Grbl 使用前瞻规划器的持续加速管理解决了这个问题，并已在微控制器 CNC 世界中随处可见，从 Marlin 到 TinyG。Grbl 故意使用更简单的恒定加速度模型，这对于家用 CNC 来说已经足够了。因此，我们能够投入时间优化我们的规划算法，并确保运动稳定可靠。当我们认为重要的所有功能集安装完成并且不再需要我们修改我们的规划器以适应它们时，我们打算研究和实现更先进的运动控制算法，通常仅用于具有非常高进给率（即取放）的机器或在生产环境中使用。最后，这里有一个链接描述了我们的高速转弯算法的基础，因此运动可以轻松进入最快的进给率，并在急转弯之前制动，以实现快速而无冲击的操作。
 
-### Limitations by design
+### 设计限制
 
-We have limited G-code-support by design. This keeps the Grbl source code simple, lightweight, and flexible, as we continue to develop, improve, and maintain stability with each new feature. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human G-coders frustrated. No variables, no tool databases, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
+我们在设计上限制了 G 代码支持。这使 Grbl 源代码保持简单、轻量和灵活，因为我们会继续开发、改进和维护每个新功能的稳定性。Grbl 支持 CAM 工具输出中遇到的所有常见操作，但让一些人类 G 编码器感到沮丧。没有变量、没有工具数据库、没有功能、没有固定循环、没有算术和没有控制结构。只是基本的机器操作和功能。任何更复杂的东西，我们认为上位机可以很容易地处理这些并将它们转换为 Grbl。
 
 ### New features in v1.1!
 Another **HUGE** update! This version includes the last remaining priority features that have been long been on the to-do list. Here's a summary of the new changes:
