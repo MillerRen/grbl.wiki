@@ -3,34 +3,36 @@ _欢迎来到 Grbl wiki! 请随意修改这些页面以保持Grbl最新 !_
 
 ![Grbl Logo](https://github.com/gnea/gnea-Media/blob/master/Grbl%20Logo/Grbl%20Logo%20250px.png?raw=true)
 
-### About Grbl
-Grbl is a free, open source, high performance software for controlling the motion of machines that move, that make things, or that make things move, and will run on a straight Arduino. If the maker movement was an industry, Grbl would be the industry standard.
+### 关于 Grbl
 
-Most open source 3D printers have Grbl in their hearts. It has been adapted for use in hundreds of projects including laser cutters, automatic hand writers, hole drillers, graffiti painters and oddball drawing machines. Due to its performance, simplicity and frugal hardware requirements Grbl has grown into a little open source phenomenon.
+Grbl 是一个免费的、开源的、高性能的软件，用于控制移动、制造物体或使物体移动的机器的运动，并将在纯 Arduino 上运行。如果创客运动是一个行业，Grbl 将成为行业标准。
 
-In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-source community by writing and releasing the early versions of Grbl to everyone ([inspired by the Arduino GCode Interpreter by Mike Ellery](http://www.contraptor.org/grbl-gcode-interpreter)). Since 2011, Grbl is pushing ahead as a community-driven open-source project under the pragmatic leadership of **Sungeun "Sonny" Jeon Ph.D.** (**@chamnit**).
+大多数开源3D打印机心中都有Grbl。它已适用于数百个项目，包括激光切割机、自动手写机、钻孔机、涂鸦画家和古怪的绘图机。由于其性能、简单性和节俭的硬件要求，Grbl 已经发展成为一个小小的开源现象。
+
+2009 年，Simen Svale Skogsrud ( http://bengler.no/grbl ) 通过编写并向所有人发布 Grbl 的早期版本（受到 Mike Ellery 的 Arduino GCode Interpreter 的启发）为开源社区增光添彩。自 2011 年以来，Grbl 在Sungeun “Sonny” Jeon Ph.D.的务实领导下，作为社区驱动的开源项目不断推进。（@chamnit）。
 
 -----
-### Official Supporters of the Grbl CNC Project
+### Grbl CNC 项目的官方支持者
 
 ![Official Supporters](https://github.com/gnea/gnea-Media/blob/master/Contributors.png?raw=true)
 
 -----
 
-### Who should use Grbl
+### 谁应该使用 Grbl
 
-Makers who do milling or laser cutting and need a nice, simple controller for their system that will run on   the ubiquitous Arduino Uno. People who loathe to clutter their space with legacy PC-towers just for the parallel-port. Tinkerers who need a controller written in tidy, modular C as a basis for their project.
+进行铣削或激光切割的制造商需要一个漂亮、简单的控制器来控制他们的系统，该控制器将在无处不在的 Arduino Uno 上运行。那些不喜欢仅仅为了并行端口而用传统的 PC 塔式计算机来弄乱他们的空间的人。需要以整洁的模块化 C 语言编写的控制器作为项目基础的修补匠。
 
-### Nice features
+### 不错的功能
 
-Grbl is great for light duty production. We use it for all our milling, running it from our laptops or Raspberry Pis using superb GUIs written for Grbl to stream G-code jobs. Grbl is written in highly optimized C utilizing all the clever features of the Arduino's Atmega328p chips to achieve precise timing and asynchronous operation. It is able to maintain more than **30kHz** step rate and delivers a clean, jitter free stream of control pulses.
+Grbl 非常适合轻型生产。我们将它用于我们所有的铣削，从我们的笔记本电脑或 Raspberry Pi 运行它，使用为 Grbl 编写的出色 GUI 来流式传输 G 代码作业。Grbl 是用高度优化的 C 语言编写的，利用 Arduino 的 Atmega328p 芯片的所有巧妙功能来实现精确的定时和异步操作。它能够保持超过30kHz 的步频，并提供干净、无抖动的控制脉冲流。
 
-Grbl is for three axis machines. No rotation axes (yet) – just X, Y, and Z.
+Grbl 适用于三轴机器。没有旋转轴（还）——只有 X、Y 和 Z。
 
-The G-code interpreter implements a subset of the LinuxCNC standard and is supported by most CAM-tools with no issues. For descriptions of these G-codes, see LinuxCNC's superb documentation for their G-code descriptions, [(G-code Quick Reference)](http://linuxcnc.org/docs/html/gcode.html), and the [Shapeoko wiki](https://wiki.shapeoko.com/index.php/G-Code) which attempts to list all codes supported by Grbl with appropriate commentary. Note that there are only a handful of deviations from the written G-code standard listed below. If you notice any other discrepancies, please let use know!
-- Multiple full circle arcs with G2 and G3 arcs with a P word is not supported.
-- Laser mode alters the operation of M3, M4, and spindle speed S word changes. See the [Laser Mode](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode) page for details.
-- Grbl-specific parking motion override control with an M56 command, where `M56 P0` temporarily disables parking motions and `M56`/`M56 Px` with `x` greater than zero re-enables them.
+G 代码解释器实现了 LinuxCNC 标准的一个子集，大多数 CAM 工具都支持，没有任何问题。有关这些 G 代码的描述，请参阅 LinuxCNC 对其 G 代码描述的精湛文档（G 代码快速参考）和Shapeoko wiki，该wiki试图列出 Grbl 支持的所有代码并附有适当的评论。请注意，与下面列出的书面 G 代码标准只有少数偏差。如果您发现任何其他差异，请告知！
+
+- 不支持带有 P 字的 G2 和 G3 弧的多个整圆弧。
+- 激光模式改变M3、M4的操作，主轴速度S字改变。有关详细信息，请参阅激光模式页面。
+- 用M56命令，其中Grbl特定停车运动超驰控制M56 P0暂时禁用停车运动和M56/M56 Px与x大于零重新启用它们。
 
 Supported G-Codes in **v1.1**
  * **G0, G1:** _Linear Motions_
