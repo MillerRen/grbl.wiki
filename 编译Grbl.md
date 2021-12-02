@@ -6,14 +6,14 @@ _这个 wiki 旨在提供有关如何编译 grbl 的各种说明。编译后，�
 
 _**意：在开始之前，从 Arduino IDE 中删除之前的 Grbl 库安装。否则，您将遇到编译问题！在 Mac 上，Arduino 库位于~/Documents/Arduino/libraries/. 在 Windows 上，它位于My Documents\Arduino\libraries. 在 Linux (Ubuntu) 上，/usr/share/arduino/libraries**_ 如果找不到 grbl 库以便删除和重新安装，请检查 IDE 中的 Sketchbook 位置 通过file -> preferences和/sketchbook/location/path。
 
-1. Download the Grbl source code.
- * Click on the ```<>Code``` Tab
- * Click the ![clonedownload](https://user-images.githubusercontent.com/1461231/34397688-3c20e426-eb46-11e7-8654-a7732f0f093c.png) button on the Grbl home page.
- * Click the ```Download ZIP```
- * Unzip the download and you'll have a folder called ```grbl-XXX```, where `XXX` is the release version. 
-2. Launch the Arduino IDE
- * Make sure you are using the most recent version of the Arduino IDE!
-3. Load the ```grbl folder``` into the Arduino IDE as a Library.
+1. 下载 Grbl 源代码。
+ * 点击 ```<>Code``` 页签
+ * 点击Grbl源码主页的 ![clonedownload](https://user-images.githubusercontent.com/1461231/34397688-3c20e426-eb46-11e7-8654-a7732f0f093c.png) 按钮
+ * 点击 ```Download ZIP``` 并保存到电脑上
+ * 解压下载文件，您将拥有一个名为 的文件夹grbl-XXX，其中XXX是发布版本。
+2. 启动 Arduino IDE
+ * 确保您使用的是最新版本的 Arduino IDE！
+3. 将grbl folder其作为库加载到 Arduino IDE 中。
  * Click the ```Sketch``` drop-down menu, navigate to ```Include Library``` and select ```Add .ZIP Library```. The ```Add .ZIP Library``` command supports both a .ZIP file or a folder. In our case, there is no ```.ZIP``` file.
  * You can confirm that the library has been added. Click the ```Sketch``` drop-down menu again, navigate to ```Include Library```, then scroll to the bottom of the list where you should see ```grbl```.
  * **IMPORTANT:** Select the ```grbl``` folder **_inside_** the ```grbl-XXX``` folder, which **only** contains the source files and an example directory.
