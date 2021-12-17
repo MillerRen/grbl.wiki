@@ -14,8 +14,8 @@ _**意：在开始之前，从 Arduino IDE 中删除之前的 Grbl 库安装。�
 2. 启动 Arduino IDE
  * 确保您使用的是最新版本的 Arduino IDE！
 3. 将grbl folder其作为库加载到 Arduino IDE 中。
- * Click the ```Sketch``` drop-down menu, navigate to ```Include Library``` and select ```Add .ZIP Library```. The ```Add .ZIP Library``` command supports both a .ZIP file or a folder. In our case, there is no ```.ZIP``` file.
- * You can confirm that the library has been added. Click the ```Sketch``` drop-down menu again, navigate to ```Include Library```, then scroll to the bottom of the list where you should see ```grbl```.
+ * 点击 ```Sketch``` 下拉菜单, 导航到 ```Include Library``` 并选择 ```Add .ZIP Library```.  ```Add .ZIP Library``` 命令支持.zip文件或文件夹，在我们的例子中，没有.zip文件。
+ * 你可以确认已经添加了库。再次点击 ```Sketch``` 下拉菜单, 导航到 ```Include Library```, 然后华东到列表底部，你应该能看到```grbl```。
  * **IMPORTANT:** Select the ```grbl``` folder **_inside_** the ```grbl-XXX``` folder, which **only** contains the source files and an example directory.
  * If you accidentally select the `.zip` file or the wrong folder, you will need to navigate to your Arduino library, delete the mistake, and re-do Step 3.
 4. Open the `GrblUpload` Arduino example.
