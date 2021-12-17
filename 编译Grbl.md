@@ -38,26 +38,26 @@ _上次更新: 2018-03-04_
 
 ------
 ------
-# The following methods are for reference only. 
+# 以下方法仅供参考
 
-## For Mac OS X: 
-_Last updated: 2012-01-29 by chamnit. (Tested on OS X 10.7, 10.6, 10.4 and the Arduino IDE r22,v1.0)_
+## 在 Mac OS X 上: 
+_上次更新: 2012-01-29 由 chamnit. (在 OS X 10.7, 10.6, 10.4 和 the Arduino IDE r22,v1.0测试通过)_
 
-This method of compiling Grbl uses the Mac OSX terminal and command line to access the Arduino IDE's compilers  without having to use the Arduino IDE. This produces the same firmware as the Arduino IDE method above.
+这个编译Grbl的方法使用Mac OSX 终端 和 命令行访问Arduino IDE的编译器而不需要Arduino IDE. 这和上面的Arduino IDE方法生成相同的固件。
 
-First, you'll need to make sure you have the most up-to-date Arduino IDE version installed on your Mac. The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in _/Applications/Arduino.app_ for most people. The complete path is then: `/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/`
+首先，你需要确保你由最新版本的Arduino IDE安装在你的Mac上。最棘手的部分是设置在Arduino软件中包含的编译器环境。要做到这点，你将首先需要确定他们的位置。取决与你的Arduino.app放在哪个位置,对于大部分用户通常它被放在 _/Applications/Arduino.app_ 。 完整的路径是: `/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/`
 
-**To add the compiler path:** Open the Terminal.app in /Applications/Utilities. 
+**添加编译器路径:** 打开在 `/Applications/Utilities`下的终端Terminal.app。
 
-Then type: `nano ~/.bashrc` to edit your shell config file. 
+然后键入: `nano ~/.bashrc` 编辑你的shell配置文件. 
 
-Now add this line at the end of the file: `export PATH=$PATH:/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/` or whatever your path happens to be.
+现在添加这一行到文件末尾： `export PATH=$PATH:/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/` 或者任何你的path生效的地方。
 
-Press _Crtl-X_ to exit and select _Yes_ to save the file. Now you have added the compiler path. You will need to close the current working window and re-open a new one for the path to be loaded correctly.
+输入 _Crtl-X_ 退出并且选择_Yes_保存文件。现在你已经添加了编译器的路径。你将需要关闭当前窗口并重新打开一个，路径会被正确加载。
 
-NOTE: If you are having problems, you may need to add this same PATH to your .bash_profile file. The process is exactly the same, just switch out the names.
+注意: 如果你碰到问题了，你可能需要添加相同的PATH到你的 .bash_profile 文件. 过程是一样的，只是文件名不一样。
 
-**To compile:** Once your paths are setup, all you will need to do is go to your grbl directory and type `make`. (To clear all of the old compilation files from a previous build, type `make clean` first.) This should call _avr-gcc_, begin compiling grbl, and create a brand new firmware file called _grbl.hex_ that may then be flashed to your Arduino.
+**编译:** 一旦你的路径设置好了，你所需要做的就是进入你的grbl目录并输入“make”。 (要清除以前构建中的所有旧编译文件，请先键入“make clean”。) 这会调用 _avr-gcc_, 开始编译Grbl, 创建一个名为_grbl的全新固件文件。然后可以在你的Arduino上烧录。
 
 
  
