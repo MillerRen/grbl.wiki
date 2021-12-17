@@ -28,13 +28,13 @@ _**意：在开始之前，从 Arduino IDE 中删除之前的 Grbl 库安装。�
 
 _**注意:**_ 如果你的环境是干净的并且Arduino IDE仍然抛出"warning: [...] redefined" 信息, 你需要 _**取消选择**_ File -> Preferences -> "Aggressively cache compiled core".
 
-**_Compiling GRBL or Advanced Users:_** Most users are just fine with Grbl's default build, but you can customize Grbl by editing the `config.h` file. It is **extremely important** to edit the files **inside** the Arduino `library` folder **not** the folder you imported the grbl from. `config.h` enables or disables all of Grbl's additional compile-time options. There are descriptions in the file that explains what they all do. Once edited and saved, just follow the steps above to flash your custom Grbl build!
+**_编译Grbl或高级用户:_** 大部分用户用Grbl默认的构建就可以了，但是你可以通过编辑`config.h`文件自定义Grbl。**特别指出** 编辑Arduino`库` **里面的**文件夹 **不是** 你用来导入的那个文件夹。 `config.h` 可以开启或禁用Grbl的所有额外的编译时选项。在文件的描述并解释了他们的作用。一旦编辑和保存，只需按照上面的步骤闪现您的自定义Grbl构建!
 
-No fuss! No muss!
+不必大惊小怪，不必争论！
 
-_NOTE: If you are having upload issues, try re-burning the Arduino bootloader. If you have a spare Arduino, it's [easy](https://www.arduino.cc/en/Tutorial/ArduinoISP)!_
+_注意: 如果你碰到了上传问题，试着重新烧录Arduino bootloader。如果你有一个备用的Arduino，[非常简单](https://www.arduino.cc/en/Tutorial/ArduinoISP)!_
 
-_Last updated: 2018-03-04_
+_上次更新: 2018-03-04_
 
 ------
 ------
