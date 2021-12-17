@@ -16,17 +16,17 @@ _**意：在开始之前，从 Arduino IDE 中删除之前的 Grbl 库安装。�
 3. 将grbl folder其作为库加载到 Arduino IDE 中。
  * 点击 ```Sketch``` 下拉菜单, 导航到 ```Include Library``` 并选择 ```Add .ZIP Library```.  ```Add .ZIP Library``` 命令支持.zip文件或文件夹，在我们的例子中，没有.zip文件。
  * 你可以确认已经添加了库。再次点击 ```Sketch``` 下拉菜单, 导航到 ```Include Library```, 然后华东到列表底部，你应该能看到```grbl```。
- * **IMPORTANT:** Select the ```grbl``` folder **_inside_** the ```grbl-XXX``` folder, which **only** contains the source files and an example directory.
- * If you accidentally select the `.zip` file or the wrong folder, you will need to navigate to your Arduino library, delete the mistake, and re-do Step 3.
-4. Open the `GrblUpload` Arduino example.
- * Click the ```File``` down-down menu, navigate to ```Examples->Grbl```, and select ```GrblUpload```.
- * Do not alter this example in any way! Grbl does not use any Arduino code. Altering this example may cause the Arduino IDE to reference Arduino code and compiling will fail.
-5. Compile and upload Grbl to your Arduino.
- * Connect your Arduino Uno to your computer.
- * Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. (There are some controller boards on ebay that have the Arduino Pro bootloader on it, if you get error messages like "avrdude: stk500_getsync() attempt n of 10: not in sync: resp=0x20" then choose another board, try Arudino Pro/Pro Mini)
- * Click the ```Upload```, and Grbl should compile and flash to your Arduino! (Flashing with a programmer also works by using the ```Upload Using Programmer``` menu command.)
+ * **重要:** 选择```grbl-XXX```文件夹 **里面的** ```grbl``` 文件夹, 它只包含源文件和例子.
+ * 如果你不小心选择了`.zip`文件或错误的文件夹，你需要导航到你的Arduino库的位置，删除错误的文件夹，然后重做步骤3。
+4. 打开 `GrblUpload` Arduino 例子。
+ * 点击 ```File``` 下拉菜单, 导航到 ```Examples->Grbl```, 并选择 ```GrblUpload```.
+ * 不要以任何方式修改这个例子 Grbl 并没有使用Ardiuno代码。修改这个例子可能会导致 Arduino IDE 引用 Arduino 代码编译失败。
+5. 编译并上传Grbl到你的Arduino.
+ * 连接你的Arduino Uno到你的电脑。
+ * 确保你的板子在 ```Tool->Board``` 菜单下设置了板子型号和串口端口号在```Tool->Serial Port```菜单中被正确设置。(在ebay上有些控制板安装了Arduino Pro bootloader，如果你看到错误信息像 "avrdude: stk500_getsync() attempt n of 10: not in sync: resp=0x20" 就选择两外一个型号，例如Arduino Pro或Pro mini)
+ * 点击 ```Upload```, 然后Grbl应该被编译并烧录到你的Arduino！(用编程器```Upload Using Programmer``` 菜单命令烧录也是可行的。)
 
-_**NOTE:**_ If your environment is clean and Arduino IDE compiler still throws "warning: [...] redefined" messages, you may need to _**uncheck**_ File -> Preferences -> "Aggressively cache compiled core".
+_**注意:**_ 如果你的环境是干净的并且Arduino IDE仍然抛出"warning: [...] redefined" 信息, 你需要 _**取消选择**_ File -> Preferences -> "Aggressively cache compiled core".
 
 **_Compiling GRBL or Advanced Users:_** Most users are just fine with Grbl's default build, but you can customize Grbl by editing the `config.h` file. It is **extremely important** to edit the files **inside** the Arduino `library` folder **not** the folder you imported the grbl from. `config.h` enables or disables all of Grbl's additional compile-time options. There are descriptions in the file that explains what they all do. Once edited and saved, just follow the steps above to flash your custom Grbl build!
 
