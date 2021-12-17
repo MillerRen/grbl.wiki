@@ -93,21 +93,21 @@ _最后更新：2018-08-11 by chamnit。（在 Windows 10 和 Arduino IDE 1.8.5 
 
 
 
-**An alternative is to use Atmel Studio**, a customized version of Visual Studio.
+**另一种方法是使用 Atmel Studio**, 这是 Visual Studio 的自定义版本。
 
-_Last update: 2014-07-18 by gerritv (tested on Windows 8.1, 64bit)_
+_上次更新: 2014-07-18 由 gerritv (在Windows 8.1, 64位上测试)_
 
-* Install Atmel Studio
-* Install the Create From Makefile Extension (Tools/Extension Manager)
-* run Tools/Create Project From Makefil
-* select the Makefile from your grbl code directory
-* Select Device, use ATmega328p for the Arduino Uno
-* In Projects/Properties, uncheck Use External Makefile
-* Add -DF_CPU=16000000 -mmcu=atmega328p to Project/Properties/Toolchain/AVR Gnu Compiler/Miscellaneous Other Flags
+* 安装 Atmel Studio
+* 安装 Create From Makefile 扩展（工具/扩展管理器）
+* 从 Makefil 运行工具/创建项目
+* 从您的 grbl 代码目录中选择 Makefile
+* 选择设备，Arduino Uno 使用 ATmega328p
+* 在项目/属性中，取消选中使用外部 Makefile
+* 添加 -DF_CPU=16000000 -mmcu=atmega328p 到 Project/Properties/Toolchain/AVR Gnu Compiler/Miscellaneous Other Flags
 
-The last 2 steps need to be done for both Debug and Release configurations
+Debug 和 Release 配置都需要完成最后 2 个步骤
 
-Enjoy the benefits of Visual Studio for Atmel/AVR
+享受 Visual Studio for Atmel/AVR 的好处
 
 ## For Linux:
 _Last updated: 2012-03-02 by speters. (Tested on ???)_
