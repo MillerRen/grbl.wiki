@@ -61,24 +61,24 @@ _上次更新: 2012-01-29 由 chamnit. (在 OS X 10.7, 10.6, 10.4 和 the Arduin
 
 
  
-## For Windows:
-_Last updated: 2018-08-11 by chamnit. (Tested on Windows 10 and the Arduino IDE 1.8.5)_
+## 对于 Windows
+_最后更新：2018-08-11 by chamnit。（在 Windows 10 和 Arduino IDE 1.8.5 上测试）_
 
-You can use the Arduino platform as well since it comes with most of the stuff you need to compile Grbl through a command prompt interface.
+您也可以使用 Arduino 平台，因为它提供了通过命令提示符界面编译 Grbl 所需的大部分内容。
 
-1. First download the Arduino IDE Windows installer from arduino.cc. Do not use the Windows App store version, as it hides these files. 
+1. 首先从 arduino.cc 下载 Arduino IDE Windows 安装程序。不要使用 Windows 应用商店版本，因为它隐藏了这些文件。
 
-2. Open the Arduino IDE and navigate to the 'Board Manager' in the the 'Tools'/'Board: "XXX"' drop-down menu.
+2. 打开 Arduino IDE 并导航到“工具”/“板：“XXX””下拉菜单中的“板管理器”。
 
-3. In the 'Board Manager', install the 'Arduino SAM Boards' (for the Arduino Due). This particular library contains the 'make' executable that Grbl needs to compile via Makefile.
+3. 在“Board Manager”中，安装“Arduino SAM 板”（用于 Arduino Due）。这个特定的库包含 Grbl 需要通过 Makefile 编译的“make”可执行文件。
 
-4. Search in the Windows search bar for 'Environment Variables'. An option 'Edit the system environment variables' in the control panel should be the first option in the list. Select it.
+4. 在 Windows 搜索栏中搜索“环境变量”。控制面板中的“编辑系统环境变量”选项应该是列表中的第一个选项。选择它。
 
-5. A 'System Properties' windows should appear. Click the 'Environment Variables' button at the bottom of the window.
+5. 应出现“系统属性”窗口。单击窗口底部的“环境变量”按钮。
 
-6. Highlight the 'Path' Variable under the 'User variables' and click the 'Edit' button.
+6. 突出显示“用户变量”下的“路径”变量，然后单击“编辑”按钮。
 
-7. Click the 'New' button and add these paths. Note that you may need to update the sam library version below.
+7. 单击“新建”按钮并添加这些路径。请注意，您可能需要更新下面的 sam 库版本。
     * `C:\Program Files (x86)\Arduino\hardware\tools\avr\avr\bin\`
 
     * `C:\Program Files (x86)\Arduino\hardware\tools\avr\bin\`
@@ -88,9 +88,8 @@ You can use the Arduino platform as well since it comes with most of the stuff y
 
     * `C:\Program Files (x86)\Arduino`
 
-8. Click 'Ok' for windows and reboot the computer.
-
-9. Once rebooted, open a windows command prompt (Search for 'command prompt'). Navigate to the Grbl source folder via 'cd' change directory commands. In the root of the Grbl source directory, where the Makefile is located, first type 'make clean' to wipe any old build files, then type 'make' and Grbl should compile.
+8. 单击“确定”并重新启动计算机。
+9. 重新启动后，打开 Windows 命令提示符（搜索“命令提示符”）。通过“cd”更改目录命令导航到 Grbl 源文件夹。在 Grbl 源目录的根目录中，即 Makefile 所在的位置，首先键入“make clean”以清除所有旧的构建文件，然后键入“make”，Grbl 应进行编译。
 
 
 
