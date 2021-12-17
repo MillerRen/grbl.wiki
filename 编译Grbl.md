@@ -109,27 +109,24 @@ Debug 和 Release 配置都需要完成最后 2 个步骤
 
 享受 Visual Studio for Atmel/AVR 的好处
 
-## For Linux:
-_Last updated: 2012-03-02 by speters. (Tested on ???)_
+## 在Linux上:
+_上次更新: 2012-03-02 由 speters. (测试环境未知应该是Debian)_
 
-Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
+确保已安装必备库：avr-gcc和arduino（sudo aptitude install arduino）
 
-At a terminal prompt, change directories to where the _grbl_ source code located. Then type the following to compile and build the firmware:
+在终端提示下，将目录更改为grbl源代码所在的位置。然后键入以下内容来编译和构建固件：
 ```
 make clean
 make grbl.hex
 ```
 
-## For Arch Linux
-_Last updated: 2017-03-26 by brownjohnf. (Tested on 2017-03-06)_
+## 对于 Arch Linux
+_上次更新: 2017-03-26 由 brownjohnf. (测试时间 2017-03-06)_
 
-You may encounter an error about a missing `libtinfo.so.5`. I got grbl to compile and run using
-the following. **WARNING:** The following is a hack, and there are probably better solutions, but this was
-quick and has worked for me.
+您可能会遇到有关缺少libtinfo.so.5. 我让 grbl 使用以下内容进行编译和运行。 **警告:** 以下是一个 hack，可能有更好的解决方案，但这很快并且对我有用。
 
-1. Install `libtinfo` from AUR with `yaourt -S libtinfo`
-2. Check to see what you've got installed. In my case, it looked like the following, where you can 
-  see that `libtinfo.so.6` is installed, but not `5`.
+1. libtinfo从 AUR安装yaourt -S libtinfo
+2. 检查你已经安装了什么。就我而言，它看起来如下所示，您可以在其中看到libtinfo.so.6已安装，但未安装5.
 
   ```
   $ ls -l /usr/lib | grep libtinfo
@@ -137,35 +134,35 @@ quick and has worked for me.
   lrwxrwxrwx  1 root root       27 Mar 26 10:13 libtinfo.so.6 -> /usr/lib/libncursesw.so.6.0
   ```
 
-3. You can get things working by symlinking `libncursesw.so.6.0` as `libtinfo.so.5`:
+3. 你可以使用symlinking 让它工作 `libncursesw.so.6.0` as `libtinfo.so.5`:
 
   ```
   $ sudo ln -s /usr/lib/libncursesw.so.6.0  /usr/lib/libtinfo.so.5
   ```
 
-## For Ubuntu:
-_Last updated: 2021-05-08 by ooxi, based upon the work of EliteEng._
+## 对于 Ubuntu:
+_上次更新: 2021-05-08 由 ooxi, 基于EliteEng的工作。_
 
-The following has been tested on Ubuntu 20.04 and an Arduino Uno.  It will compile grbl from source code and flash it to your Arduino.  It should in theory work with other flavours of Debian too.
+以下已在 Ubuntu 20.04 和 Arduino Uno 上进行了测试。它将从源代码编译 grbl 并将其闪存到您的 Arduino。理论上它也应该与其他风格的 Debian 一起工作。
 
-On a brand new Ubuntu box, the install process goes like this:
+在全新的 Ubuntu 机器上，安装过程如下：
 
-1) install the avr build tools by running:
+1) 通过运行安装 avr 构建工具：
 ```
 sudo apt-get install avrdude avr-libc gcc-avr make unzip
 ```
 
 2) Compile the GRBL source code and create the firmware file:
 ```
-cd /home ## or a location you want to download the source code to.
+cd /home ## 或者您想要下载源代码的位置。
 wget https://github.com/gnea/grbl/archive/master.zip
 unzip master.zip
 cd grbl-master
 sudo make grbl.hex
 ```
 
-3) To flash the firmware to your Arduino Uno, plug the Arduino in using the USB cable (Confirm that the device is located at /dev/ttyACM0 and run the following command:
+3) 要将固件刷入您的 Arduino Uno，请使用 USB 电缆插入 Arduino（确认设备位于 /dev/ttyACM0 并运行以下命令：
 ```
 sudo PROGRAMMER="-c arduino -P /dev/ttyACM0" make flash
 ```
-That's it, the firmware should now be installed on your Arduino.
+就是这样，固件现在应该安装在你的 Arduino 上。
