@@ -18,57 +18,23 @@ _本维基旨在提供有关如何以各种方式连接到 grbl 的各种说明�
 
 如果您希望或需要主轴或冷却液控制，Grbl 将根据您发送给 Grbl 的 G 代码命令将这些输出引脚（D13、A3）切换为高电平或低电平。启用 v0.9+ 和可变主轴 PWM 后，D11 引脚将输出 0V 至 5V 的电压范围，具体取决于主轴速度 G 代码命令。在这种情况下，0V 表示主轴关闭。由于这些引脚的使用方式都取决于应用程序，因此我们将让您自行决定如何控制和使用这些引脚以用于您的机器。您还可以修改主轴和冷却液控制源文件以轻松更改它们的工作方式，然后通过 Arduino IDE 编译和上传修改后的 Grbl。
 
-# 方法一：EasyDriver V4.4
-_最后更新：Atrixium 于 2012-01-29。_
-
-对于 3 轴机器来说，这是一个相当简单的界面。
-
-每个 EasyDriver 的“步进信号地”连接在一起并连接到 Arduino 的 GND 引脚。不要将此与电机接地或 EasyDriver 上的任何其他接地连接混淆！ 
-X、Y 和 Z 轴的“步进”引脚分别连接到数字引脚 2、3 和 4。
-X、Y 和 Z 轴的“Dir”引脚分别连接到数字引脚 5、6 和 7。
-
-## 资源  
-
-![GRBL EasyDriver](http://dl.dropbox.com/u/54312401/grbl/GRBL%20EasyDriver_small.png)  
-[Big Version](http://dl.dropbox.com/u/54312401/grbl/GRBL%20EasyDriver_big.png)  
-[Fritzing File](http://dl.dropbox.com/u/54312401/grbl/GRBL%20EasyDriver.fz)  
-[EasyDriver Website](http://www.schmalzhaus.com/EasyDriver/)  
-
-# Method Two: grblshield
-_Last Updated: 2012-02-21 by aldenhart._  
-
-[grblshield](http://www.synthetos.com/wiki/index.php?title=Projects:grblShield) - plugs on to Arduino for 3 axes of motor control - up to 2.5 amps per winding. Drivers are thermally protected against overcurrent and are therefore extremely resistant to burnout or failure.
-![grblshield v2](http://dl.dropbox.com/u/45988398/6251974637_3aea9c2e08_z.jpg)
-
-
 ***
 
-# Method Three: stepper shield
+# 步进电机扩展板
 _Last Updated: 2012-02-03 by edwardrford._
 
-[buildlog.net arduino stepper shield](http://www.buildlog.net/blog/2011/08/stepper-driver-arduino-shield/) - pololu driver carrier arduino shield for 3 axes of motor control. Replaceable drivers in case of damage.
-![stepper shield](http://buildlog.net/cnc_laser/store/images/stepper_shield.JPG)
-[user guide](http://www.buildlog.net/cnc_laser/erp/get_doc.php?docNumber=A40008)
+[buildlog.net arduino stepper shield](http://www.buildlog.net/blog/2011/08/stepper-driver-arduino-shield/) - 用于 3 轴电机控制的 pololu 驱动器载体 arduino 扩展板。损坏时可更换驱动程序。
+![扩展板](http://buildlog.net/cnc_laser/store/images/stepper_shield.JPG)
+[用户指南](http://www.buildlog.net/cnc_laser/erp/get_doc.php?docNumber=A40008)
 
 ***
 
-# Method Four : Arduino CNC Shield or Raspberry Pi CNC Board/Hat
+# Arduino CNC 扩展板
 _Last Updated: 2016-06-10 by Protoneer._
 
-[Arduino CNC Shield](http://blog.protoneer.co.nz/arduino-cnc-shield/) - 3 independent axes and one clone axis.Uses Pololu Stepper Drivers with all GRBL pins exposed. GRBL 0.9 Compatible. RC filters on end stops and Probe pins.
-![Arduino CNC Shield](http://blog.protoneer.co.nz/wp-content/uploads/2013/07/Arduino_CNC_Sheild_V310_Populated.jpg)
+[Arduino CNC Shield](http://blog.protoneer.co.nz/arduino-cnc-shield/) - 3 个独立轴和一个克隆轴。使用 Pololu 步进驱动器，所有 GRBL 引脚都引出了。GRBL 0.9 兼容。RC 滤波器再限位开关和探针引脚上
+![Arduino CNC 扩展板](http://blog.protoneer.co.nz/wp-content/uploads/2013/07/Arduino_CNC_Sheild_V310_Populated.jpg)
 
-[Raspberry Pi CNC board/hat](http://wiki.protoneer.co.nz/Raspberry_Pi_CNC) - 3 independent axes + 1 clonable drive and with removable screw terminals.Uses Pololu Stepper Drivers with all GRBL pins exposed. GRBL 0.9 Compatible. RC filters on end stops and Probe pins.
-![Raspberry Pi CNC board/hat](http://wiki.protoneer.co.nz/images/5/56/RPI-CNC-V258-Front.jpg)
-
-***
-
-# NOT SUPPORTED: H-bridge drivers.
-
-_Some early work on supporting this can be found [here](http://ssecganesh.blogspot.de/2008/05/driving-stepper-motor-using-uln2003.html). It is out-dated and uses Grbl v0.7._
+**注意：因为抄袭模仿者太多并且价格比作者的便宜，模仿者对该项目没有贡献，作者决定不再更新这个板子。**
 
 ***
-
-## Other Resources:
-* **[DANK](http://dank.bengler.no/-/page/show/5473_connectinggrbl)** Last updated 2/2011.
-* **[Connecting Grbl to an H-bridge Driver](https://github.com/grbl/grbl/wiki/H-Bridge-as-stepper-driver)**
